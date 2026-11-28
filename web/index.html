@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECI SecureVote - Blockchain & AI Online Voting System</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Global Top Header / ECI Banner -->
+  <header class="top-nav">
+    <div class="header-container">
+      <div class="brand-group">
+        <div class="flag-emblem">🇮🇳</div>
+        <div class="brand-text">
+          <span class="eci-title">ELECTION COMMISSION OF INDIA</span>
+          <span class="eci-subtitle">National Blockchain Voting Portal • Research Prototype</span>
+        </div>
+      </div>
+
+      <div class="header-center-tabs">
+        <button class="nav-tab active" onclick="switchMainPortal('voter')">📱 Citizen Portal</button>
+        <button class="nav-tab" onclick="switchMainPortal('nri')">✈️ Overseas (NRI)</button>
+        <button class="nav-tab" onclick="switchMainPortal('booth')">🏛️ Rural Booth</button>
+        <button class="nav-tab" onclick="switchMainPortal('admin')">📊 ECI Admin</button>
+        <button class="nav-tab" onclick="switchMainPortal('explorer')">⛓️ Block Explorer</button>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-selector">
+          <select id="langSelect" onchange="changeLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+            <option value="mr">मराठी (Marathi)</option>
+          </select>
+        </div>
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>Hyperledger Live #<span id="headerBlockNum">24892</span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+
+    <!-- 1. SPLASH / HERO OVERVIEW MODAL / BANNER -->
+    <div id="splashView" class="view-panel active">
+      <div class="hero-card">
+        <div class="ashoka-ring">
+          <div class="inner-circle">
+            <span class="chakra-icon">☸️</span>
+            <span class="emblem-text">ECI VOTE</span>
+          </div>
+        </div>
+        <h1 class="hero-title">SECURE BLOCKCHAIN BASED ONLINE VOTING SYSTEM</h1>
+        <p class="hero-tagline">Secure. Transparent. Trustworthy.</p>
+        <p class="hero-desc">
+          Official prototype implementation for the research paper: 
+          <strong>"Online Voting Using Blockchain Technology and Artificial Intelligence"</strong>.
+          Enables remote voting for resident and overseas Indian citizens (NRI) alongside digitally assisted rural booths.
+        </p>
+
+        <div class="tech-pills">
+          <span class="pill">⛓️ Hyperledger Fabric PBFT</span>
+          <span class="pill">🛡️ Zero-Knowledge Proofs (zk-SNARK)</span>
+          <span class="pill">👤 3D Face Anti-Spoof AI</span>
+          <span class="pill">🔐 Paillier Homomorphic Encryption</span>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showView('welcomeView')">Enter Citizen Voting Portal →</button>
+          <button class="btn btn-outline" onclick="showResearchModal()">About Research Paper</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. WELCOME SCREEN -->
+    <div id="welcomeView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-center">
+          <div class="badge-pill">🇮🇳 ELECTION COMMISSION OF INDIA</div>
+          <h2>Welcome to Secure Digital Voting System</h2>
+          <p class="subtext">Empowering democracy through cryptographic verification and artificial intelligence</p>
+
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-icon">✨</div>
+              <div>
+                <h4>Easy to Use</h4>
+                <p>Intuitive, multi-lingual voting interface with audio assistance and zero travel barriers.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🛡️</div>
+              <div>
+                <h4>Secure & Transparent</h4>
+                <p>Decentralized immutable blockchain prevents vote tampering and guarantees double-voting immunity.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🗳️</div>
+              <div>
+                <h4>Your Vote, Your Future</h4>
+                <p>Secret ballot protected by zero-knowledge proofs. End-to-end verifiable (E2E-V) receipt.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-buttons-stack">
+            <button class="btn btn-primary btn-block" onclick="showView('registrationView')">Register New Voter</button>
+            <button class="btn btn-secondary btn-block" onclick="showView('loginView')">Login to Portal</button>
+            <button class="btn btn-text" onclick="showResearchModal()">Learn More About Prototype</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. REGISTRATION SCREEN -->
+    <div id="registrationView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-form">
+          <div class="step-indicator">
+            <button class="btn-back" onclick="showView('welcomeView')">← Back</button>
+            <span>Step 1 of 3: Voter Registration</span>
+          </div>
+          <h3>Create Your Account</h3>
+          <p class="subtext">Enter your legal credentials matching your Aadhaar and Electoral Photo ID Card (EPIC).</p>
+
+          <div class="nri-toggle-card">
+            <div class="nri-info">
+              <strong>✈️ Overseas Indian Citizen (NRI)</strong>
+              <p>Enable if currently residing outside India with an Indian passport.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="regIsNri" onchange="toggleRegNri(this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <form id="regForm" onsubmit="handleRegistrationSubmit(event)">
+            <div class="form-group">
+              <label>Full Name (as per EPIC / Aadhaar)</label>
+              <input type="text" id="regName" value="Girish K" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="regMobile" value="+91 9876543210" required>
+              </div>
+              <div class="form-group">
+                <label>Email ID</label>
+                <input type="email" id="regEmail" value="girish.k@eci.gov.in" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Aadhaar Number (12 Digits)</label>
+                <input type="text" id="regAadhaar" value="5482 1928 8921" required>
+              </div>
+              <div class="form-group">
+                <label>Voter ID / EPIC Number</label>
+                <input type="text" id="regEpic" value="BLR7894210" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="text" id="regDob" value="15/08/1998" placeholder="DD/MM/YYYY" required>
+              </div>
+              <div class="form-group">
+                <label>Constituency</label>
+                <input type="text" id="regConstituency" value="Bangalore South (AC-170)" readonly>
+              </div>
+            </div>
+
+            <div id="nriPassportFields" class="hidden">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Indian Passport Number</label>
+                  <input type="text" id="regPassport" value="Z8941029">
+                </div>
+                <div class="form-group">
+                  <label>Country of Residence</label>
+                  <input type="text" id="regCountry" value="United States">
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Next → Face Registration</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. FACE REGISTRATION SCREEN -->
+    <div id="faceRegistrationView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-center">
+          <div class="step-indicator">
+            <button class="btn-back" onclick="showView('registrationView')">← Back</button>
+            <span>Step 2 of 3: 3D Face Registration</span>
+          </div>
+          <h3>Please Look at the Camera</h3>
+          <p class="subtext">Make sure your face is clearly visible inside the oval frame in good lighting.</p>
+
+          <div class="face-scanner-box">
+            <div class="scanner-oval" id="scannerOval">
+              <div class="face-placeholder">👤</div>
+              <div class="scan-line" id="scanLine"></div>
+            </div>
+            <div class="scanner-status" id="faceStatusText">Align face inside the frame...</div>
+          </div>
+
+          <div class="liveness-indicators">
+            <span class="live-pill" id="livePillDepth">Depth: 99.8%</span>
+            <span class="live-pill" id="livePillBlink">Blink Detected ✅</span>
+            <span class="live-pill" id="livePillSpoof">Anti-Spoof Passed ✅</span>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="captureBtn" onclick="runFaceCapture()">
+            📸 Capture & Verify Biometrics
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. OTP VERIFICATION SCREEN -->
+    <div id="otpView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-center">
+          <div class="step-indicator">
+            <button class="btn-back" onclick="showView('faceRegistrationView')">← Back</button>
+            <span>Step 3 of 3: Two-Factor Auth</span>
+          </div>
+          <h3>Verify OTP</h3>
+          <p class="subtext">Enter the 6-digit verification code sent to <strong id="otpPhoneText">+91 9876543210</strong></p>
+
+          <div class="otp-inputs">
+            <input type="text" maxlength="1" class="otp-box" value="4">
+            <input type="text" maxlength="1" class="otp-box" value="7">
+            <input type="text" maxlength="1" class="otp-box" value="9">
+            <input type="text" maxlength="1" class="otp-box" value="2">
+            <input type="text" maxlength="1" class="otp-box" value="1">
+            <input type="text" maxlength="1" class="otp-box" value="5">
+          </div>
+
+          <div class="resend-timer">
+            Resend OTP in <span id="otpTimerDisplay">00:30</span>
+          </div>
+
+          <button class="btn btn-primary btn-block" onclick="verifyOtpAndLogin()">Verify & Enter Portal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. LOGIN SCREEN -->
+    <div id="loginView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-form">
+          <div class="badge-pill">SECURE CITIZEN GATEWAY</div>
+          <h3>Voter Login</h3>
+          <p class="subtext">Sign in using your EPIC Voter ID or registered mobile number</p>
+
+          <form onsubmit="handleLoginSubmit(event)">
+            <div class="form-group">
+              <label>Mobile Number / Voter ID (EPIC)</label>
+              <input type="text" id="loginId" value="BLR7894210" required>
+            </div>
+            <div class="form-group">
+              <label>Password / Security PIN</label>
+              <input type="password" id="loginPass" value="password123" required>
+            </div>
+
+            <div class="form-actions-row">
+              <label><input type="checkbox" checked> Remember Device</label>
+              <a href="#" onclick="alert('Demo Mode: Use pre-filled credentials'); return false;">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Login</button>
+          </form>
+
+          <div class="quick-login-divider">
+            <span>or login with</span>
+          </div>
+
+          <div class="quick-login-buttons">
+            <button class="btn btn-outline" onclick="handleQuickLogin('biometric')">👆 Biometric / Face ID</button>
+            <button class="btn btn-outline" onclick="handleQuickLogin('otp')">📱 Instant SMS OTP</button>
+          </div>
+
+          <div class="register-prompt">
+            New User? <a href="#" onclick="showView('registrationView'); return false;">Register Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. CITIZEN DASHBOARD SCREEN -->
+    <div id="dashboardView" class="view-panel">
+      <div class="dashboard-container">
+        <!-- Dashboard Top Banner -->
+        <div class="welcome-banner">
+          <div class="voter-greet">
+            <div class="avatar-circle">👨‍💼</div>
+            <div>
+              <h2>Hello, <span id="voterNameGreet">Girish</span> 👋</h2>
+              <p class="epic-badge">EPIC: <strong id="voterEpicDisplay">BLR7894210</strong> • Bangalore South (AC-170) • Biometrics Verified ✅</p>
+            </div>
+          </div>
+          <div class="banner-actions">
+            <button class="btn btn-outline-light" onclick="showView('notificationsView')">🔔 Notifications (<span id="notifBadgeCount">3</span>)</button>
+            <button class="btn btn-outline-light" onclick="showProfileModal()">👤 Digital Voter Card</button>
+          </div>
+        </div>
+
+        <!-- Upcoming Election Hero Card -->
+        <div class="election-hero-card">
+          <div class="hero-header">
+            <span class="tag-live">ACTIVE ELECTION</span>
+            <span class="tag-status" id="voterElectionStatusTag">ELIGIBLE TO VOTE</span>
+          </div>
+          <div class="hero-body">
+            <h3>General Election 2025</h3>
+            <p>18th Lok Sabha Parliamentary Elections • Bangalore South Constituency</p>
+            <div class="election-meta-row">
+              <span>📅 Date: <strong>25 May 2025</strong></span>
+              <span>⏰ Time: <strong>7:00 AM – 6:00 PM IST</strong></span>
+              <span>👥 Candidates: <strong>5 (4 Parties + NOTA)</strong></span>
+            </div>
+          </div>
+          <div class="hero-footer">
+            <div class="constituency-info">
+              <span>Assigned Polling Node:</span>
+              <strong>ECI-Node-Bangalore-South-AC170 (Hyperledger Fabric)</strong>
+            </div>
+            <button class="btn btn-accent btn-large" id="dashProceedVoteBtn" onclick="showView('electionInfoView')">
+              Proceed to Vote →
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Actions 4 Grid -->
+        <div class="grid-4">
+          <div class="action-card" onclick="showView('electionInfoView')">
+            <div class="card-icon">🗳️</div>
+            <h4>Digital Ballot</h4>
+            <p>Inspect candidates, symbols, manifestos, and cast your vote.</p>
+            <span class="badge-status green">Polls Open</span>
+          </div>
+          <div class="action-card" onclick="showProfileModal()">
+            <div class="card-icon">👤</div>
+            <h4>My Profile</h4>
+            <p>Review Aadhaar linkage, face vectors, and privacy parameters.</p>
+            <span class="badge-status blue">Verified</span>
+          </div>
+          <div class="action-card" onclick="showView('historyView')">
+            <div class="card-icon">📜</div>
+            <h4>Voting History</h4>
+            <p>Access cryptographic receipts and immutable block proofs.</p>
+            <span class="badge-status gold">3 Records</span>
+          </div>
+          <div class="action-card" onclick="showView('helpView')">
+            <div class="card-icon">❓</div>
+            <h4>Help Center</h4>
+            <p>FAQs, step-by-step guides, and national helpline 1950.</p>
+            <span class="badge-status purple">24x7 Help</span>
+          </div>
+        </div>
+
+        <!-- Live Blockchain Consensus Strip -->
+        <div class="blockchain-strip" onclick="showView('explorerView')">
+          <div class="strip-left">
+            <span class="pulse-dot"></span>
+            <strong>Hyperledger Fabric Consensus Live:</strong>
+            <span>Block #<span id="stripBlockNum">24892</span> • 12 Active Validator Peers • Zero-Knowledge Groth16 Verifier Online</span>
+          </div>
+          <div class="strip-right">
+            <span>Inspect Ledger →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. ELECTION INFORMATION SCREEN -->
+    <div id="electionInfoView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-detailed">
+          <div class="step-indicator">
+            <button class="btn-back" onclick="showView('dashboardView')">← Back to Dashboard</button>
+            <span>General Election 2025</span>
+          </div>
+          <h2>General Election 2025 Overview</h2>
+          <p class="subtext">18th Lok Sabha Parliamentary Elections • Bangalore South Constituency (AC-170)</p>
+
+          <div class="info-table">
+            <div class="info-row">
+              <span>Election Date</span>
+              <strong>25 May 2025</strong>
+            </div>
+            <div class="info-row">
+              <span>Voting Hours</span>
+              <strong>7:00 AM – 6:00 PM IST</strong>
+            </div>
+            <div class="info-row">
+              <span>Parliamentary Constituency</span>
+              <strong>Bangalore South (AC-170)</strong>
+            </div>
+            <div class="info-row">
+              <span>Total Candidates</span>
+              <strong>5 (Rajesh Sharma, Priya Nair, Arjun Gowda, Dr. Vikram Roy, NOTA)</strong>
+            </div>
+            <div class="info-row">
+              <span>Cryptographic Protocol</span>
+              <strong>Paillier Homomorphic Encryption + zk-SNARK + Ed25519</strong>
+            </div>
+          </div>
+
+          <div class="security-box">
+            <h4>🛡️ Citizen Privacy & Anonymity Guarantee</h4>
+            <ul>
+              <li><strong>Zero-Knowledge Ballot Privacy:</strong> Neither ECI, the server, nor validator nodes can link your identity to your chosen vote.</li>
+              <li><strong>Double-Voting Prevention:</strong> A cryptographic nullifier is consumed upon ballot casting, preventing duplicate attempts.</li>
+              <li><strong>End-to-End Verifiability (E2E-V):</strong> You receive an immutable block receipt and Merkle inclusion proof.</li>
+            </ul>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-large" onclick="startIdentityVerification()">
+            Proceed to Identity Verification →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. IDENTITY VERIFICATION SCREEN (AI Liveness & Fraud Check) -->
+    <div id="identityVerifyView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-center">
+          <h2>Pre-Ballot Identity Verification</h2>
+          <p class="subtext">Running multi-factor biometric, hardware keystore, and anti-fraud checks before opening digital ballot.</p>
+
+          <div class="checklist-container">
+            <div class="check-item" id="checkItemFace">
+              <div class="check-icon" id="checkIconFace">⏳</div>
+              <div class="check-text">
+                <strong>Face Recognition</strong>
+                <p>Biometric vector matched with Aadhaar/EPIC central directory</p>
+              </div>
+              <span class="check-badge" id="checkBadgeFace">Checking...</span>
+            </div>
+
+            <div class="check-item" id="checkItemLiveness">
+              <div class="check-icon" id="checkIconLiveness">⏳</div>
+              <div class="check-text">
+                <strong>Liveness Detection</strong>
+                <p>3D passive depth mapping & anti-deepfake filter passed</p>
+              </div>
+              <span class="check-badge" id="checkBadgeLiveness">Checking...</span>
+            </div>
+
+            <div class="check-item" id="checkItemOtp">
+              <div class="check-icon" id="checkIconOtp">⏳</div>
+              <div class="check-text">
+                <strong>OTP Verification</strong>
+                <p>Authorized session token verified on device</p>
+              </div>
+              <span class="check-badge" id="checkBadgeOtp">Checking...</span>
+            </div>
+
+            <div class="check-item" id="checkItemDevice">
+              <div class="check-icon" id="checkIconDevice">⏳</div>
+              <div class="check-text">
+                <strong>Device & Geo-Fence Verification</strong>
+                <p>Hardware Keystore & IP Geofence within Bangalore South boundary</p>
+              </div>
+              <span class="check-badge" id="checkBadgeDevice">Checking...</span>
+            </div>
+
+            <div class="check-item" id="checkItemAiFraud">
+              <div class="check-icon" id="checkIconAiFraud">⏳</div>
+              <div class="check-text">
+                <strong>AI Fraud Check</strong>
+                <p>Sybil resistance, bot heuristic, and anti-proxy cleared</p>
+              </div>
+              <span class="check-badge" id="checkBadgeAiFraud">Checking...</span>
+            </div>
+          </div>
+
+          <div class="verification-success-banner hidden" id="idvSuccessBanner">
+            <span class="icon">✅</span>
+            <strong>You are verified successfully! Digital ballot unlocked.</strong>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-large" id="idvContinueBtn" disabled onclick="showView('ballotView')">
+            Continue to Digital Ballot →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. DIGITAL BALLOT SCREEN -->
+    <div id="ballotView" class="view-panel">
+      <div class="ballot-container">
+        <div class="ballot-header">
+          <div>
+            <h2>Digital Ballot Paper</h2>
+            <p>Parliamentary Constituency: <strong>Bangalore South (AC-170)</strong> • General Election 2025</p>
+          </div>
+          <div class="ballot-secure-tag">
+            <span>🔒 Sealed by zk-SNARK</span>
+          </div>
+        </div>
+
+        <p class="ballot-instruction">
+          Please select one candidate by clicking on their ballot tile. Your vote will be cryptographically encrypted before broadcast.
+        </p>
+
+        <div class="candidates-list" id="candidatesList">
+          <!-- Dynamically injected or static candidate cards -->
+          <div class="candidate-card" onclick="selectCandidate('CAND-01', 'Rajesh Sharma', 'Candidate A (National Democratic Alliance)', '🪷')">
+            <input type="radio" name="candidateChoice" value="CAND-01" id="cand-01">
+            <div class="cand-symbol">🪷</div>
+            <div class="cand-details">
+              <h4>Rajesh Sharma</h4>
+              <p class="cand-party">Candidate A (National Democratic Alliance)</p>
+              <span class="cand-symbol-label">Symbol: Lotus (कमल) • Education: M.Tech, Public Policy</span>
+            </div>
+          </div>
+
+          <div class="candidate-card" onclick="selectCandidate('CAND-02', 'Priya Nair', 'Candidate B (United Progressive Alliance)', '✋')">
+            <input type="radio" name="candidateChoice" value="CAND-02" id="cand-02">
+            <div class="cand-symbol">✋</div>
+            <div class="cand-details">
+              <h4>Priya Nair</h4>
+              <p class="cand-party">Candidate B (United Progressive Alliance)</p>
+              <span class="cand-symbol-label">Symbol: Hand (हाथ) • Education: LL.M, Constitutional Law</span>
+            </div>
+          </div>
+
+          <div class="candidate-card" onclick="selectCandidate('CAND-03', 'Arjun Gowda', 'Candidate C (Janata Dal Secular)', '🌾')">
+            <input type="radio" name="candidateChoice" value="CAND-03" id="cand-03">
+            <div class="cand-symbol">🌾</div>
+            <div class="cand-details">
+              <h4>Arjun Gowda</h4>
+              <p class="cand-party">Candidate C (Janata Dal Secular)</p>
+              <span class="cand-symbol-label">Symbol: Paddy Straw & Farmer • Education: B.Sc Agriculture</span>
+            </div>
+          </div>
+
+          <div class="candidate-card" onclick="selectCandidate('CAND-04', 'Dr. Vikram Roy', 'Candidate D (Aam Aadmi Front)', '🧹')">
+            <input type="radio" name="candidateChoice" value="CAND-04" id="cand-04">
+            <div class="cand-symbol">🧹</div>
+            <div class="cand-details">
+              <h4>Dr. Vikram Roy</h4>
+              <p class="cand-party">Candidate D (Aam Aadmi Front)</p>
+              <span class="cand-symbol-label">Symbol: Broom • Education: Ph.D, Economics</span>
+            </div>
+          </div>
+
+          <div class="candidate-card" onclick="selectCandidate('CAND-NOTA', 'None of the Above', 'NOTA', '🚫')">
+            <input type="radio" name="candidateChoice" value="CAND-NOTA" id="cand-nota">
+            <div class="cand-symbol">🚫</div>
+            <div class="cand-details">
+              <h4>None of the Above (NOTA)</h4>
+              <p class="cand-party">Electoral Option</p>
+              <span class="cand-symbol-label">Symbol: NOTA • Exercise right not to vote for any candidate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ballot-actions">
+          <button class="btn btn-secondary" onclick="showView('dashboardView')">Cancel</button>
+          <button class="btn btn-accent btn-large" id="castVoteBtn" disabled onclick="promptVoteConfirmation()">
+            Cast My Vote 🗳️
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. BLOCKCHAIN SUBMISSION PIPELINE (Animated) -->
+    <div id="submittingView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-center card-dark">
+          <div class="rotating-blockchain-cube">⛓️</div>
+          <h2>Processing Your Vote</h2>
+          <p class="subtext">Executing zero-knowledge proof, peer consensus, and cryptographic ledger commit</p>
+
+          <div class="pipeline-list">
+            <div class="pipe-step" id="pipeStep1">
+              <span class="pipe-num">1</span>
+              <div>
+                <strong>Encrypting Vote</strong>
+                <p>Paillier Homomorphic & AES-256-GCM cipher</p>
+              </div>
+              <span class="pipe-status" id="pipeStatus1">Pending</span>
+            </div>
+            <div class="pipe-arrow">↓</div>
+
+            <div class="pipe-step" id="pipeStep2">
+              <span class="pipe-num">2</span>
+              <div>
+                <strong>Creating Digital Signature</strong>
+                <p>Ed25519 citizen private key signature</p>
+              </div>
+              <span class="pipe-status" id="pipeStatus2">Pending</span>
+            </div>
+            <div class="pipe-arrow">↓</div>
+
+            <div class="pipe-step" id="pipeStep3">
+              <span class="pipe-num">3</span>
+              <div>
+                <strong>Submitting to Blockchain</strong>
+                <p>Broadcasting to Hyperledger Fabric peer nodes</p>
+              </div>
+              <span class="pipe-status" id="pipeStatus3">Pending</span>
+            </div>
+            <div class="pipe-arrow">↓</div>
+
+            <div class="pipe-step" id="pipeStep4">
+              <span class="pipe-num">4</span>
+              <div>
+                <strong>Verification & Consensus</strong>
+                <p>PBFT agreement across 12 validator peers</p>
+              </div>
+              <span class="pipe-status" id="pipeStatus4">Pending</span>
+            </div>
+            <div class="pipe-arrow">↓</div>
+
+            <div class="pipe-step" id="pipeStep5">
+              <span class="pipe-num">5</span>
+              <div>
+                <strong>Completed</strong>
+                <p>Block sealed with Merkle Root hash</p>
+              </div>
+              <span class="pipe-status" id="pipeStatus5">Pending</span>
+            </div>
+          </div>
+
+          <div class="terminal-log-box" id="terminalLogBox">
+            > Initializing cryptographic pipeline...<br>
+            > [ZK_PROOF] Generation started...
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12. VOTE SUCCESS & RECEIPT SCREEN -->
+    <div id="voteSuccessView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-center">
+          <div class="success-badge">✅</div>
+          <h2 class="success-heading">Your vote has been successfully recorded!</h2>
+          <p class="subtext">Your ballot is cryptographically sealed and written to the decentralized blockchain.</p>
+
+          <!-- Cryptographic Receipt Card (Matching Diagram) -->
+          <div class="receipt-card">
+            <div class="receipt-header">
+              <span>ECI CRYPTOGRAPHIC RECEIPT</span>
+              <span class="zk-tag">zk-SNARK Validated</span>
+            </div>
+            <div class="receipt-body">
+              <div class="receipt-row">
+                <span>Vote ID</span>
+                <strong class="receipt-highlight" id="receiptVoteId">VOTE7F3A9K2L</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Time</span>
+                <strong id="receiptTimestamp">25 May 2025, 10:30 AM</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Election</span>
+                <strong>General Election 2025</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Constituency</span>
+                <strong>Bangalore South (AC-170)</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Block Number</span>
+                <strong id="receiptBlockNum">#24893</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Transaction Hash</span>
+                <span class="mono-code" id="receiptTxHash">0x8f2a4bc102938475f6e7d8c9b0a1f2e3</span>
+              </div>
+              <div class="receipt-row">
+                <span>Merkle Root</span>
+                <span class="mono-code" id="receiptMerkleRoot">0x39a0c1f2e3b4a5d6c7e8f9a0b1c2d3e4</span>
+              </div>
+              <div class="receipt-row">
+                <span>Voting Channel</span>
+                <strong id="receiptChannel">Citizen Web Portal</strong>
+              </div>
+            </div>
+
+            <div class="receipt-qr-strip">
+              <span>🏁 ▦ ▧ ▥ ▦ ▧ ▥ ▦ 🏁</span>
+              <p>VERIFIABLE ON ECI AUDIT CHAIN</p>
+            </div>
+          </div>
+
+          <p class="thank-you-note">Thank you for voting. Your contribution shapes the future of our nation.</p>
+
+          <div class="receipt-actions">
+            <button class="btn btn-primary" onclick="downloadReceipt()">📥 Download Receipt</button>
+            <button class="btn btn-outline" onclick="showView('explorerView')">🔍 Verify on Explorer</button>
+            <button class="btn btn-text" onclick="showView('dashboardView')">Exit to Dashboard</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13. ELECTION HISTORY VIEW -->
+    <div id="historyView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-detailed">
+          <div class="step-indicator">
+            <button class="btn-back" onclick="showView('dashboardView')">← Back to Dashboard</button>
+            <span>Audit Trail</span>
+          </div>
+          <h2>Election History</h2>
+          <p class="subtext">Your verified voting history anchored to the immutable state ledger</p>
+
+          <div class="history-list">
+            <!-- Active 2025 -->
+            <div class="history-card">
+              <div class="h-header">
+                <h4>General Election 2025</h4>
+                <span class="badge-status green" id="histBadge2025">Completed</span>
+              </div>
+              <p>Voted on 25 May 2025 • Bangalore South (AC-170)</p>
+              <div class="h-meta">
+                <span>Vote ID: <strong>VOTE7F3A9K2L</strong></span>
+                <span>Block #24893</span>
+              </div>
+              <button class="btn btn-text" onclick="showReceiptModal('VOTE7F3A9K2L', 'General Election 2025', '25 May 2025, 10:30 AM', '#24893')">View Cryptographic Proof →</button>
+            </div>
+
+            <!-- 2023 State -->
+            <div class="history-card">
+              <div class="h-header">
+                <h4>State Election 2023</h4>
+                <span class="badge-status green">Completed</span>
+              </div>
+              <p>Voted on 10 May 2023 • Karnataka Legislative Assembly</p>
+              <div class="h-meta">
+                <span>Vote ID: <strong>VOTE2023ST8K1</strong></span>
+                <span>Block #18450</span>
+              </div>
+              <button class="btn btn-text" onclick="showReceiptModal('VOTE2023ST8K1', 'State Election 2023', '10 May 2023, 11:15 AM', '#18450')">View Cryptographic Proof →</button>
+            </div>
+
+            <!-- 2021 Local -->
+            <div class="history-card">
+              <div class="h-header">
+                <h4>Local Election 2021</h4>
+                <span class="badge-status green">Completed</span>
+              </div>
+              <p>Voted on 12 Dec 2021 • BBMP Ward 170 Municipal</p>
+              <div class="h-meta">
+                <span>Vote ID: <strong>VOTE2021LC4P9</strong></span>
+                <span>Block #12890</span>
+              </div>
+              <button class="btn btn-text" onclick="showReceiptModal('VOTE2021LC4P9', 'Local Election 2021', '12 Dec 2021, 02:40 PM', '#12890')">View Cryptographic Proof →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. HELP CENTER VIEW -->
+    <div id="helpView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-detailed">
+          <div class="step-indicator">
+            <button class="btn-back" onclick="showView('dashboardView')">← Back to Dashboard</button>
+            <span>Citizen Support</span>
+          </div>
+          <h2>Help Center & Support</h2>
+
+          <div class="helpline-banner">
+            <span class="phone-icon">📞</span>
+            <div>
+              <strong>ECI National Voter Helpline: 1950 (Toll-Free)</strong>
+              <p>24x7 multilingual support for resident and overseas NRI voters.</p>
+            </div>
+          </div>
+
+          <div class="help-sections">
+            <div class="faq-accordion">
+              <h3>Frequently Asked Questions</h3>
+              <details>
+                <summary>Is my ballot choice really secret and anonymous?</summary>
+                <p>Yes. The platform utilizes Zero-Knowledge Proofs (zk-SNARKs) combined with Paillier Homomorphic encryption. Only the proof of ballot validity is stored; no government official, node operator, or third party can decrypt which candidate you selected.</p>
+              </details>
+              <details>
+                <summary>How does the blockchain prevent double-voting?</summary>
+                <p>When you register and authenticate, a cryptographic nullifier is computed deterministically from your private key and Aadhaar hash. Submitting a ballot publishes this nullifier. Any subsequent ballot attempt with the same nullifier is rejected by consensus.</p>
+              </details>
+              <details>
+                <summary>Can NRI voters cast ballots from outside India?</summary>
+                <p>Yes. The Overseas Voting Flow validates Indian passport credentials and geo-fences nearest consular missions with international SMS OTP and 3D liveness detection.</p>
+              </details>
+              <details>
+                <summary>What if a senior citizen or rural voter is not tech-savvy?</summary>
+                <p>The Hybrid Voting Model provides Digital Voting Booths in rural areas. Presiding Officers assist citizens with high-contrast displays, audio readouts in regional languages (e.g. Kannada), and thermal VVPAT receipts.</p>
+              </details>
+            </div>
+
+            <div class="tutorial-card">
+              <h3>Interactive Video Guide</h3>
+              <div class="video-mock" onclick="alert('Playing 2-minute video walkthrough on 3D face liveness and ballot submission.')">
+                <span class="play-btn">▶</span>
+                <span>Watch: How to Vote Securely Online (2 mins)</span>
+              </div>
+            </div>
+
+            <div class="feedback-card">
+              <h3>Submit Feedback or Grievance</h3>
+              <form onsubmit="handleFeedbackSubmit(event)">
+                <input type="text" placeholder="Your Name" required>
+                <textarea rows="3" placeholder="Describe your question, feedback, or collaboration idea..." required></textarea>
+                <button type="submit" class="btn btn-primary">Submit to Research Team</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15. NOTIFICATIONS VIEW -->
+    <div id="notificationsView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-detailed">
+          <div class="step-indicator">
+            <button class="btn-back" onclick="showView('dashboardView')">← Back to Dashboard</button>
+            <span>Alerts</span>
+          </div>
+          <h2>Official Notifications</h2>
+          <p class="subtext">Election updates, biometric reminders, and blockchain security audits</p>
+
+          <div class="notif-filters">
+            <button class="filter-pill active" onclick="filterNotifs('all')">All</button>
+            <button class="filter-pill" onclick="filterNotifs('election')">Elections</button>
+            <button class="filter-pill" onclick="filterNotifs('security')">Security</button>
+            <button class="filter-pill" onclick="filterNotifs('blockchain')">Blockchain</button>
+          </div>
+
+          <div class="notif-list" id="notifListContainer">
+            <!-- Dynamic notifications -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16. OVERSEAS (NRI) VOTING PORTAL -->
+    <div id="nriPortalView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-detailed">
+          <div class="badge-pill">OVERSEAS CITIZEN GATEWAY</div>
+          <h2>Overseas Indian Citizen (NRI) Voting Flow</h2>
+          <p class="subtext">Cast your vote securely from abroad without international travel</p>
+
+          <div class="nri-flow-steps">
+            <div class="nri-step-card">
+              <span class="step-badge">Step 1</span>
+              <h4>Passport & Consular Verification</h4>
+              <div class="form-row">
+                <input type="text" id="nriPassInput" value="Z8941029" placeholder="Passport Number">
+                <select id="nriMissionSelect">
+                  <option>Consulate General of India, San Francisco</option>
+                  <option>Embassy of India, Washington D.C.</option>
+                  <option>Consulate General of India, Dubai</option>
+                  <option>High Commission of India, London</option>
+                  <option>Consulate General of India, Toronto</option>
+                </select>
+              </div>
+              <p class="nri-meta">GPS Token: 37.7749° N, 122.4194° W • Consular Node Gateway: Online ✅</p>
+            </div>
+
+            <div class="nri-step-card">
+              <span class="step-badge">Step 2</span>
+              <h4>Remote Face Liveness</h4>
+              <p>Biometric camera validation against Indian Passport photo database.</p>
+              <button class="btn btn-outline" onclick="alert('Remote 3D Liveness: Passport photo matched with 99.9% confidence!')">Simulate Liveness Check</button>
+            </div>
+
+            <div class="nri-step-card">
+              <span class="step-badge">Step 3</span>
+              <h4>International 2FA OTP</h4>
+              <p>One-time password verified on +1 (415) 555-0199 and consular email.</p>
+              <div class="otp-inputs">
+                <input type="text" class="otp-box" value="8" readonly>
+                <input type="text" class="otp-box" value="3" readonly>
+                <input type="text" class="otp-box" value="1" readonly>
+                <input type="text" class="otp-box" value="9" readonly>
+                <input type="text" class="otp-box" value="4" readonly>
+                <input type="text" class="otp-box" value="2" readonly>
+              </div>
+            </div>
+
+            <div class="nri-step-card">
+              <span class="step-badge">Step 4</span>
+              <h4>Commit Remote Ballot</h4>
+              <p>Home Constituency: <strong>Bangalore South (AC-170)</strong></p>
+              <button class="btn btn-accent btn-large" onclick="launchNriBallot()">Proceed to NRI Digital Ballot →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 17. RURAL BOOTH (ASSISTED) PORTAL -->
+    <div id="ruralBoothView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-detailed">
+          <div class="badge-pill">DIGITAL VOTING BOOTH • ASSISTED MODE</div>
+          <h2>Rural Digital Booth Terminal</h2>
+          <p class="subtext">Assisted interface for senior citizens and voters with low digital literacy</p>
+
+          <div class="booth-officer-banner">
+            <div>
+              <strong>Presiding Officer: PO-BLR-4209 (Active Session)</strong>
+              <p>Booth #42 • Mandya Rural (AC-188) • Connected to ECI District Gateway</p>
+            </div>
+            <button class="btn btn-outline-light" onclick="toggleAudioAssist()">🔊 Audio Assist: <span id="audioStatusText">Off</span></button>
+          </div>
+
+          <div class="booth-workflow-card">
+            <h4>Citizen Lookup & Biometric Verification</h4>
+            <div class="form-row">
+              <input type="text" value="Ramesh Gowda (Age: 68)" placeholder="Citizen Name">
+              <input type="text" value="XXXX-XXXX-4102" placeholder="Aadhaar">
+            </div>
+            <p>Assistance Flag: <strong>Audio Guidance & Large Print Font</strong></p>
+
+            <div class="booth-candidate-grid">
+              <div class="booth-card" onclick="selectBoothCand('Candidate A - Rajesh Sharma (NDA)')">
+                <span class="booth-emoji">🪷</span>
+                <h3>Candidate A (Lotus)</h3>
+                <p>Rajesh Sharma • NDA</p>
+              </div>
+              <div class="booth-card" onclick="selectBoothCand('Candidate B - Priya Nair (UPA)')">
+                <span class="booth-emoji">✋</span>
+                <h3>Candidate B (Hand)</h3>
+                <p>Priya Nair • UPA</p>
+              </div>
+              <div class="booth-card" onclick="selectBoothCand('Candidate C - Arjun Gowda (JDS)')">
+                <span class="booth-emoji">🌾</span>
+                <h3>Candidate C (Farmer)</h3>
+                <p>Arjun Gowda • JDS</p>
+              </div>
+              <div class="booth-card" onclick="selectBoothCand('None of the Above (NOTA)')">
+                <span class="booth-emoji">🚫</span>
+                <h3>NOTA</h3>
+                <p>None of the Above</p>
+              </div>
+            </div>
+
+            <div class="booth-footer">
+              <button class="btn btn-primary btn-large" onclick="printVvpatSlip()">
+                🖨️ Record Ballot & Print Thermal VVPAT Slip
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18. ECI ADMIN PANEL -->
+    <div id="adminView" class="view-panel">
+      <div class="admin-container">
+        <div class="admin-topbar">
+          <h2>ECI Central Election Command & AI Dashboard</h2>
+          <div class="admin-tabs">
+            <button class="admin-tab-btn active" onclick="switchAdminTab('monitor')">Live Monitor</button>
+            <button class="admin-tab-btn" onclick="switchAdminTab('fraud')">AI Fraud Engine</button>
+            <button class="admin-tab-btn" onclick="switchAdminTab('audit')">Audit Logs</button>
+            <button class="admin-tab-btn" onclick="switchAdminTab('results')">Homomorphic Results</button>
+          </div>
+        </div>
+
+        <!-- Admin Tab 1: Live Monitor -->
+        <div id="adminTabMonitor" class="admin-subview active">
+          <div class="stat-cards-row">
+            <div class="stat-card">
+              <span class="stat-label">Voter Turnout</span>
+              <span class="stat-val green">68.4%</span>
+              <span class="stat-sub">+4.2% vs previous election</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Total Ballots Cast</span>
+              <span class="stat-val blue" id="adminTotalBallots">10,634</span>
+              <span class="stat-sub">100% Encrypted in Blockchain</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">NRI Remote Votes</span>
+              <span class="stat-val gold">892</span>
+              <span class="stat-sub">Across 24 foreign missions</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Digital Booths Active</span>
+              <span class="stat-val purple">48</span>
+              <span class="stat-sub">Rural assistance network</span>
+            </div>
+          </div>
+
+          <div class="admin-chart-box">
+            <h4>Consensus Health & Node Latency</h4>
+            <div class="consensus-details">
+              <div class="c-item">
+                <span>Validator Nodes:</span>
+                <strong>12 / 12 Online (ECI-Delhi, NIC, IIT-Madras, CGI-SF)</strong>
+              </div>
+              <div class="c-item">
+                <span>Consensus Protocol:</span>
+                <strong>Hyperledger Fabric PBFT (420ms Block Finality)</strong>
+              </div>
+              <div class="c-item">
+                <span>Zero-Knowledge Verifier:</span>
+                <strong>SNARK-Groth16 Active (10,634 Proofs Checked)</strong>
+              </div>
+              <div class="c-item">
+                <span>Ledger Fork Count:</span>
+                <strong>0 Forks (100% Deterministic)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: AI Fraud Engine -->
+        <div id="adminTabFraud" class="admin-subview">
+          <div class="fraud-alerts-container">
+            <h4>Real-Time AI Anti-Spoofing & Anomaly Logs</h4>
+            <div class="alert-item red">
+              <div class="alert-icon">⚠️</div>
+              <div>
+                <strong>Biometric Spoof Attempt [PREVENTED]</strong>
+                <p>2D screen playback detected on remote terminal #IN-9082. Passive depth analysis failed with 12.4% score.</p>
+                <span class="alert-time">05 Oct 2026, 09:22 AM • Severity: HIGH</span>
+              </div>
+            </div>
+            <div class="alert-item red">
+              <div class="alert-icon">⚠️</div>
+              <div>
+                <strong>Duplicate Aadhaar Sybil Attempt [PREVENTED]</strong>
+                <p>Simultaneous OTP request from conflicting IP regions (Mumbai & Toronto). Secondary session quarantined.</p>
+                <span class="alert-time">05 Oct 2026, 08:45 AM • Severity: CRITICAL</span>
+              </div>
+            </div>
+            <div class="alert-item green">
+              <div class="alert-icon">🛡️</div>
+              <div>
+                <strong>Autonomous Bot Protection Active</strong>
+                <p>Zero-proof verification engine validated 142 ballots in latest block with 0 anomalies.</p>
+                <span class="alert-time">05 Oct 2026, 10:45 AM • Severity: NORMAL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: Audit Logs -->
+        <div id="adminTabAudit" class="admin-subview">
+          <h4>Immutable Hyperledger Blocks Stream</h4>
+          <div class="block-feed" id="adminBlockFeed">
+            <!-- Injected by script -->
+          </div>
+        </div>
+
+        <!-- Admin Tab 4: Results (Homomorphic Tallying) -->
+        <div id="adminTabResults" class="admin-subview">
+          <h4>Homomorphic Vote Tallying (Privacy Preserving)</h4>
+          <p class="subtext">Ballots are aggregated into candidate sum tallies without revealing individual votes.</p>
+
+          <div class="results-bars">
+            <div class="r-bar-item">
+              <div class="r-info">
+                <span>🪷 Rajesh Sharma (Candidate A - NDA)</span>
+                <strong id="tallyCandA">4,210 votes (39.6%)</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill saffron" style="width: 39.6%;"></div></div>
+            </div>
+
+            <div class="r-bar-item">
+              <div class="r-info">
+                <span>✋ Priya Nair (Candidate B - UPA)</span>
+                <strong id="tallyCandB">3,890 votes (36.6%)</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill blue" style="width: 36.6%;"></div></div>
+            </div>
+
+            <div class="r-bar-item">
+              <div class="r-info">
+                <span>🌾 Arjun Gowda (Candidate C - JDS)</span>
+                <strong id="tallyCandC">1,240 votes (11.7%)</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill green" style="width: 11.7%;"></div></div>
+            </div>
+
+            <div class="r-bar-item">
+              <div class="r-info">
+                <span>🧹 Dr. Vikram Roy (Candidate D - AAF)</span>
+                <strong id="tallyCandD">980 votes (9.2%)</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill purple" style="width: 9.2%;"></div></div>
+            </div>
+
+            <div class="r-bar-item">
+              <div class="r-info">
+                <span>🚫 None of the Above (NOTA)</span>
+                <strong id="tallyCandNota">314 votes (2.9%)</strong>
+              </div>
+              <div class="progress-track"><div class="progress-fill gray" style="width: 2.9%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 19. BLOCKCHAIN EXPLORER VIEW -->
+    <div id="explorerView" class="view-panel">
+      <div class="container-center">
+        <div class="card card-detailed">
+          <div class="step-indicator">
+            <button class="btn-back" onclick="showView('dashboardView')">← Back to Dashboard</button>
+            <span>ECI Public Audit Explorer</span>
+          </div>
+          <h2>Blockchain Ledger Explorer</h2>
+          <p class="subtext">Publicly verifiable, tamper-evident block stream powered by Hyperledger Fabric</p>
+
+          <div class="chain-overview-card">
+            <div class="chain-row">
+              <span>Network Protocol</span>
+              <strong>Hyperledger Fabric v2.5 (PBFT)</strong>
+            </div>
+            <div class="chain-row">
+              <span>Block Height</span>
+              <strong id="expBlockHeight">#24893</strong>
+            </div>
+            <div class="chain-row">
+              <span>Merkle Root Hash</span>
+              <span class="mono-code">0x7c4e9a1b3d5f8e0a2c4b6d8f0a2c4e6f</span>
+            </div>
+            <div class="chain-row">
+              <span>Validator Signers</span>
+              <strong>ECI-Node-Delhi-01, NIC-Gov-Node, IIT-Madras-Auditor</strong>
+            </div>
+          </div>
+
+          <h3>Recent Blocks</h3>
+          <div class="blocks-table" id="explorerBlocksList">
+            <!-- Injected by script -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODALS -->
+
+  <!-- Vote Confirmation Modal -->
+  <div id="confirmVoteModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-icon">🗳️</div>
+      <h3>Confirm Your Ballot</h3>
+      <p>You have selected:</p>
+      <div class="confirm-candidate-box" id="modalCandidateBox">
+        <!-- Selected Candidate Details -->
+      </div>
+      <p class="modal-warning">
+        Are you sure you want to cast your vote? This action is permanent and will be cryptographically written to the immutable blockchain ledger.
+      </p>
+      <div class="modal-buttons">
+        <button class="btn btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="executeBlockchainCommit()">Yes, Confirm Vote</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Research Paper Modal -->
+  <div id="researchModal" class="modal-overlay hidden">
+    <div class="modal-box modal-wide">
+      <div class="modal-header-row">
+        <h3>About the Research Journey</h3>
+        <button class="btn-close" onclick="closeResearchModal()">✕</button>
+      </div>
+      <div class="modal-content-scroll">
+        <p><strong>Paper:</strong> <em>"Online Voting Using Blockchain Technology and Artificial Intelligence"</em></p>
+        <p>
+          This research focuses on architecting a secure, inclusive, and transparent national election framework for India that solves two crucial challenges:
+        </p>
+        <ul>
+          <li><strong>Empowering Overseas Indian Citizens (NRI):</strong> Enables millions of Indians living abroad to securely exercise their democratic franchise without needing to travel to India.</li>
+          <li><strong>The Hybrid Voting Model:</strong> Ensures digital inclusion by providing intuitive mobile/web voting for tech-comfortable citizens while supporting digitally assisted voting booths with trained presiding officers for rural and senior citizens.</li>
+        </ul>
+        <p><strong>Core Technological Pillars:</strong></p>
+        <ul>
+          <li><strong>Blockchain:</strong> Hyperledger Fabric PBFT consensus for an immutable, fork-free audit trail.</li>
+          <li><strong>Artificial Intelligence:</strong> Passive 3D face liveness detection against deepfake playback attacks and Sybil detection.</li>
+          <li><strong>Cryptography:</strong> Paillier Homomorphic Encryption for secret tallying and zk-SNARKs for ballot privacy.</li>
+          <li><strong>Secure Identity:</strong> Multi-factor authentication tied to Aadhaar & EPIC with hardware-level TEE/Keystore signatures.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeResearchModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Digital Voter Card Profile Modal -->
+  <div id="profileModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header-row">
+        <h3>Digital Voter Identity Card (EPIC)</h3>
+        <button class="btn-close" onclick="closeProfileModal()">✕</button>
+      </div>
+      <div class="epic-card-visual">
+        <div class="epic-top">
+          <span>🇮🇳 ELECTION COMMISSION OF INDIA</span>
+          <span>EPIC: BLR7894210</span>
+        </div>
+        <div class="epic-content">
+          <div class="epic-avatar">👨‍💼</div>
+          <div class="epic-fields">
+            <p><strong>Name:</strong> Girish K</p>
+            <p><strong>DOB:</strong> 15/08/1998</p>
+            <p><strong>Aadhaar:</strong> XXXX-XXXX-8921</p>
+            <p><strong>Constituency:</strong> Bangalore South (AC-170)</p>
+            <p><strong>Biometrics:</strong> 3D Face Registered ✅</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="closeProfileModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="app.js"></script>
+</body>
+</html>

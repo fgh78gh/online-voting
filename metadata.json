@@ -1,0 +1,6 @@
+{
+  "name": "SecureVote",
+  "description": "Secure Blockchain and AI-Powered Online and Assisted Voting Platform for Indian and NRI Citizens",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
